@@ -1,6 +1,6 @@
 # Relevan agent plugin
 
-Relevan is search that learns from feedback. This plugin adds the hosted Relevan MCP server and the Relevan skills to your coding agent.
+Relevan is a hosted search API for your own documents and data. This plugin adds the hosted Relevan MCP server and the Relevan skills to your coding agent. On the Small Business plan and above, Relevan trains a ranking model for each index from your feedback, in an offline job.
 
 The MCP server is at `https://api.relevan.dev/v1/mcp`. Its tools create an index, load documents, search, and send feedback.
 
@@ -57,7 +57,7 @@ To disconnect the agent, open the Security page of the console.
 
 Ask the agent:
 
-> Use the relevan-setup skill. Create an index for my product catalog, load a sample of it, and search it.
+> Use the relevan-setup skill. Create an index for my project's docs, load a sample of them, and search it.
 
 ## Update
 
@@ -66,6 +66,10 @@ The plugin has no version number. An update brings the newest commit of this rep
 - Claude Code: `claude plugin marketplace update relevan`, then `claude plugin update relevan@relevan`
 - Copilot CLI: `copilot plugin marketplace update relevan`, then `copilot plugin update relevan`
 - Codex: `codex plugin marketplace upgrade relevan`
+
+## Support
+
+Email `support@relevan.dev` for help with the plugin or the Relevan API. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Learn more
 

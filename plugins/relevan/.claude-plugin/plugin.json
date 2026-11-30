@@ -1,8 +1,9 @@
 {
   "name": "relevan",
-  "description": "Search that learns from feedback. Create a Relevan index, load documents, search, and send feedback through the hosted Relevan MCP server.",
+  "description": "Hosted search API for your own documents: create an index, load records, search, and send feedback on results.",
   "author": {
     "name": "Relevan",
+    "email": "support@relevan.dev",
     "url": "https://relevan.dev"
   },
   "homepage": "https://docs.relevan.dev",
@@ -11,7 +12,8 @@
     "search",
     "relevance",
     "mcp",
-    "feedback"
+    "feedback",
+    "documents"
   ],
   "license": "Apache-2.0"
 }
