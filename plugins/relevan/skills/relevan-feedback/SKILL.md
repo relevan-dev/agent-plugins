@@ -18,6 +18,8 @@ Send one of four feedback types:
 - `llm_judgment`: an agent judged this result relevant, without a person to confirm it.
 - `conversion`: a closing event, such as a purchase or a hire, confirmed this result.
 
+A `queryId` must come from a search on the same index in the last 7 days. With a `queryId`, send feedback only on the results of that search: `objectId` and each `results[].objectId` must be a result `id` from that response. Otherwise the request gets 400 and Relevan records nothing. This rule does not apply to `conversion`: a conversion can come weeks after the search, or cover results of several searches.
+
 ## Add feedback to an app
 
 When you build search into an app, add the feedback calls in the same change as the search call:
