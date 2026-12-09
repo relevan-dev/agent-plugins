@@ -1,15 +1,17 @@
 # Relevan agent plugin
 
-Relevan is a hosted search API for your own documents and data. This plugin adds the hosted Relevan MCP server and the Relevan skills to your coding agent. On the Small Business plan and above, Relevan trains a ranking model for each index from your feedback, in an offline job.
+Relevan is a hosted search API for your own documents and data. This plugin adds the hosted Relevan MCP server and the Relevan skills to your coding agent.
+
+Feedback is a required part of each Relevan integration, on every plan. Relevan records feedback on every plan. On the Small Business plan and above, the learning loop trains a ranking model for each index from the feedback. On the Growth plan and above, that model also ranks the searches. The `relevan-setup` skill tells your agent which feedback to wire.
 
 The MCP server is at `https://api.relevan.dev/v1/mcp`. Its tools create an index, load documents, search, and send feedback.
 
 The skills:
 
-- `relevan-setup`: Set up Relevan search from the start: authenticate, create an index, load documents, run the first search, and send the first feedback. Use when a user asks you to add Relevan search to a product.
+- `relevan-setup`: Set up Relevan search from the start: authenticate, create an index, load documents, search, and wire the required feedback. Use when a user asks you to add Relevan search to a product.
 - `relevan-ranking-signals`: Find the data that tells Relevan which result is the best one, such as prices, sales, or activity, and add it to each document. Use before you design a Relevan mapping.
 - `relevan-mapping`: Draft and deploy a RelevanMapping from a sample of documents. Use when a Relevan index has no mapping, or when the documents get new fields.
-- `relevan-feedback`: Send search_judgment, click, conversion, and llm_judgment feedback to Relevan after a search. Relevan trains the ranking of the index from it. Use when you build search into an app, or when an agent acts on a search result.
+- `relevan-feedback`: Send search_judgment, click, conversion, and llm_judgment feedback to Relevan after a search. Feedback is a required part of each integration. Use when you build search into an app, or when an agent acts on a search result.
 
 <!-- Setup video: replace this comment with the link to the 3-minute setup video. -->
 
