@@ -7,13 +7,25 @@ description: "Set up Relevan search from the start: authenticate, create an inde
 
 Do these steps to set up Relevan search from the start: authenticate, create an index, load documents, search, and wire feedback. Each step is required. Feedback is step 7. When you write an integration plan, include each step.
 
+## Use the agent plugin
+
+If your agent supports plugins, use the Relevan agent plugin, `relevan@relevan`. It adds the hosted Relevan MCP server and the Relevan skills: `relevan-setup`, `relevan-ranking-signals`, `relevan-mapping`, and `relevan-feedback`. The MCP server uses OAuth, so you need no API key. Claude Code, GitHub Copilot CLI, and Codex can install the plugin.
+
+If the `relevan` MCP server is not connected, ask the user to install the plugin with the commands for the agent:
+
+- Claude Code: `claude plugin marketplace add relevan-dev/agent-plugins`, then `claude plugin install relevan@relevan`
+- GitHub Copilot CLI: `copilot plugin marketplace add relevan-dev/agent-plugins`, then `copilot plugin install relevan@relevan`
+- Codex: `codex plugin marketplace add relevan-dev/agent-plugins`, then `codex plugin add relevan@relevan`
+
+Then the user starts a new session and signs in to the `relevan` MCP server. In Claude Code, the user runs `/mcp`, selects `relevan`, and selects Authenticate. In Copilot CLI, the user runs `/mcp` and selects `relevan`. In Codex, the user runs `codex mcp login relevan`. The plugin repository gives each step: https://github.com/relevan-dev/agent-plugins
+
 ## 1. Authenticate
 
 First check whether the `relevan` MCP server is connected, for example through the Relevan agent plugin. If it is, you need no API key for steps 2 to 8. Use its tools in place of the REST calls: `create_index`, `create_mapping`, `upsert_documents`, `describe_index`, `search`, `send_search_feedback`, `list_diagnostics`, `acknowledge_diagnostic`, `resolve_diagnostic`, and `dismiss_diagnostic`. The create tools and the three diagnostic status tools need the `write` scope, which only an organization owner can grant. Keep each `upsert_documents` call under 8 KB. For a larger load, use the REST bulk call in step 5 with an API key.
 
 To index a website from its sitemap in place of steps 2 to 5, use these MCP tools in order: `create_website_index` with the sitemap URL, then give the user the DNS TXT record from the result. The user must add the record at their DNS provider; you cannot add it. When the user says it is added, call `verify_domain`, which starts the first sync. Call `sync_source` only when `verify_domain` started no sync. Call `get_source_status` until `status` is `idle` and `lastOutcome` is set and is not `unverified`, then search. An `unverified` outcome comes from a sync that ran before the check passed, so wait for the next one. `create_website_index`, `verify_domain`, and `sync_source` need the `write` scope.
 
-If the server is not connected, the user can connect it. In Claude Code, the user runs `claude plugin marketplace add relevan-dev/agent-plugins`, then `claude plugin install relevan@relevan`, then runs `/mcp` in a new session to sign in. Codex and GitHub Copilot CLI install the same plugin: https://github.com/relevan-dev/agent-plugins. Another MCP client adds `https://api.relevan.dev/v1/mcp`. The steps for each client: https://docs.relevan.dev/guides/mcp-server
+If the server is not connected, the user can connect it with the agent plugin. See "Use the agent plugin". Another MCP client adds `https://api.relevan.dev/v1/mcp`. The steps for each client: https://docs.relevan.dev/guides/mcp-server
 
 The app code that you write still needs its own API key on its server. To get one, do these steps:
 
