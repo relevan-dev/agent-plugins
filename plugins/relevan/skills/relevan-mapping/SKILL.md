@@ -9,7 +9,7 @@ A mapping tells Relevan how to read the documents in an index: which fields to s
 
 Before you draft the mapping, find the ranking signals: https://api.relevan.dev/skills/relevan-ranking-signals/SKILL.md
 
-After the mapping is deployed, fetch the skill doc of the index: `GET https://api.relevan.dev/v1/{orgId}/indexes/{indexName}/skill`. It lists the fields and tells you how to search the index.
+After the mapping is deployed, fetch the skill doc of the index: `GET https://api.relevan.dev/v1/{orgId}/indexes/{indexName}/skill`. It lists the fields and tells you how to search the index. `{orgId}` is your organization slug, such as `acme` (the organization ID also works).
 
 ## How to create a mapping
 

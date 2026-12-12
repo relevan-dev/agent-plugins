@@ -32,7 +32,7 @@ The app code that you write still needs its own API key on its server. To get on
 1. Ask the user for a write API key. The user creates the key in the console: https://console.relevan.dev. A search key gets 403 on the calls that create an index or upload documents.
 2. Keep the key in a server environment variable, such as `RELEVAN_API_KEY`. Do not put the key in browser code.
 3. Send the key in the `x-api-key` header on each request.
-4. Call `GET https://api.relevan.dev/v1/organizations`. An org-scoped API key resolves to one organization. Use its `id` or `slug` as `{orgId}` in each route below.
+4. Call `GET https://api.relevan.dev/v1/organizations`. An org-scoped API key resolves to one organization. Use its `slug`, such as `acme`, as `{orgId}` in each route below. The organization ID also works, but use the slug.
 
 ## 2. Create an index
 

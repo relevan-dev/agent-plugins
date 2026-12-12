@@ -16,6 +16,8 @@ An agent that searches but never reports what happened teaches Relevan nothing. 
 
 `POST https://api.relevan.dev/v1-beta/{orgId}/indexes/{indexName}/feedback`
 
+`{orgId}` is your organization slug, such as `acme` (the organization ID also works). Get it from the `slug` field of `GET https://api.relevan.dev/v1/organizations`.
+
 The endpoint is supported and in production. Relevan expects it in every integration.
 
 Send one of four feedback types:
